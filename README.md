@@ -9,10 +9,10 @@
 
 ---
 
-<a href="https://www.gitanimals.org/en-US?utm_medium=image&utm_source=salammi&utm_content=farm">
+<a href="https://www.gitanimals.org/en-US?utm_medium=image&utm_source=danhhuy4624&utm_content=farm">
 <img
-  src="https://render.gitanimals.org/farms/salammi"
-  width="250"
-  height="125"
+  src="https://render.gitanimals.org/farms/danhhuy4624"
+  width="600"
+  height="300"
 />
 </a>
