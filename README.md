@@ -16,7 +16,7 @@ huy@thu-duc:~$ cat experience.log
 ```
 
 ```diff
-+ 2025.07 → 2025.09  Network Technician Intern · VIETSOVPETRO IT & Comm. Center   [grade A]
++ 2025.07 → 2025.09  Network Technician Intern · VIETSOVPETRO IT & Comm. Center
     › configured Cisco & Juniper enterprise devices
     › replaced distribution switches, migrated configs
     › analyzed Juniper Virtual Chassis Fabric (VCF) data center
