@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [ascii.txt, neofetch.json, card.py]
+    paths: ["frames/**", ascii.txt, neofetch.json, card.py]
 
 permissions:
   contents: write
