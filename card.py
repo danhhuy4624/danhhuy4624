@@ -13,8 +13,8 @@ from html import escape
 USER = "danhhuy4624"
 ROW, PIPE, LINE = 60, 36, 20
 THEMES = {
-    "dark": dict(bg="#161b22", key="#ffa657", val="#a5d6ff", sep="#616e7f", text="#c9d1d9", art="#debfff"),
-    "light": dict(bg="#f6f8fa", key="#953800", val="#0a3069", sep="#c2cfde", text="#24292f", art="#8250df"),
+    "dark": dict(bg="#161b22", key="#d8bed8", val="#a5d6ff", sep="#616e7f", text="#c9d1d9", art="#debfff"),
+    "light": dict(bg="#f6f8fa", key="#7a4a7a", val="#0a3069", sep="#c2cfde", text="#24292f", art="#8250df"),
 }
 
 
@@ -96,7 +96,7 @@ def render(config, art, c):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="985" height="{height}" viewBox="0 0 985 {height}" font-family="Consolas,Menlo,Monaco,'DejaVu Sans Mono',monospace" font-size="16">
 <style>
 text, tspan {{ white-space: pre; }}
-.key {{ fill: {c['key']}; }}
+.key {{ fill: {c['key']}; font-weight: bold; }}
 .val {{ fill: {c['val']}; }}
 .sep {{ fill: {c['sep']}; }}
 </style>
