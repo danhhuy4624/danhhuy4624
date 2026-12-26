@@ -12,8 +12,10 @@ from html import escape
 from pathlib import Path
 
 USER = "danhhuy4624"
-ROW, PIPE, LINE = 60, 36, 20
-FPS, FRAME_FONT, FRAME_LINE = 12, 10, 11  # animation speed and text size
+ROW, PIPE, LINE = 57, 34, 23
+TEXT_FONT, NAME_FONT = 17, 12.5
+JITTER_TIME, FLICKER_TIME = 4, 5  # seconds per loop; higher is slower
+FPS, FRAME_FONT, FRAME_LINE = 12, 12, 13  # animation speed and text size
 THEMES = {
     "dark": dict(bg="#161b22", key="#d8bed8", val="#a5d6ff", sep="#616e7f", text="#c9d1d9", art="#debfff",
                  scan=0.28, flicker=0.10, ghost=0.55, glow=0.55),
@@ -97,10 +99,10 @@ def keyframes(name, values, rule):
 def crt(c, height):
     """Returns the CSS, the layers behind the text and the layers on top of it."""
     css = f"""
-.red, .blue {{ animation: 1.6s step-end infinite; }}
+.red, .blue {{ animation: {JITTER_TIME}s step-end infinite; }}
 .red {{ --ink: rgba(255,0,80,{c['ghost']}); transform: translateX(-1px); animation-name: red; }}
 .blue {{ --ink: rgba(0,60,255,{c['ghost']}); transform: translateX(1px); animation-name: blue; }}
-.flicker {{ opacity: 0; animation: flicker 1.6s step-end infinite; }}
+.flicker {{ opacity: 0; animation: flicker {FLICKER_TIME}s step-end infinite; }}
 {keyframes("red", JITTER, "transform: translateX(-%gpx);")}
 {keyframes("blue", JITTER, "transform: translateX(%gpx);")}
 {keyframes("flicker", FLICKER, "opacity: %g;")}
@@ -153,8 +155,8 @@ def render(config, art, frames, c):
     css, movie = animation(frames, top)
     crt_css, behind, front = crt(c, height)
     art_top = top + frames_height
-    info = "\n".join(f'<text x="390" y="{30 + i * LINE}">{l}</text>' for i, l in enumerate(lines))
-    logo = "\n".join(f'<text x="18" y="{art_top + i * 15:g}">{escape(l)}</text>' for i, l in enumerate(art))
+    info = "\n".join(f'<text x="385" y="{30 + i * LINE}">{l}</text>' for i, l in enumerate(lines))
+    logo = "\n".join(f'<text x="14" y="{art_top + i * 15:g}">{escape(l)}</text>' for i, l in enumerate(art))
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="985" height="{height}" viewBox="0 0 985 {height}" font-family="Consolas,Menlo,Monaco,'DejaVu Sans Mono',monospace" font-size="16">
 <style>
 text, tspan {{ white-space: pre; }}
@@ -166,10 +168,10 @@ text, tspan {{ white-space: pre; }}
 </style>
 <rect width="985" height="{height}" fill="{c['bg']}" rx="15"/>
 {behind}<g id="screen">
-<g class="art" font-size="12" font-weight="bold" xml:space="preserve">
+<g class="art" font-size="{NAME_FONT}" font-weight="bold" xml:space="preserve">
 {movie}{logo}
 </g>
-<g class="info" font-size="14.5" xml:space="preserve">
+<g class="info" font-size="{TEXT_FONT}" xml:space="preserve">
 {info}
 </g>
 </g>
