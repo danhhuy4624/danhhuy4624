@@ -27,20 +27,6 @@ I focus on **Cisco certifications** and **network operations**, and I'm currentl
 
 ---
 
-## 🚀 Projects
-
-### 🛡️ [Client-side AI Malware Mitigation](https://github.com/danhhuy4624/Thesis-Project-Client-side-AI-Malware-Mitigation-in-Web-architectures)
-**Thesis project** on mitigating client-side AI malware in web architectures.
-
-### 🔐 [Aegis Share](https://github.com/danhhuy4624/Pre-thesis-Project--File-transferring-web-app)
-**Pre-thesis project:** a secure file-transfer web app.
-
-- **End-to-end encryption:** files are encrypted in the browser with AES-256-GCM
-- **Large files:** up to 5 GB
-- **Performance:** 120 MB/s over TCP, under 15 ms over UDP
-- **Built with:** gRPC
-
----
 
 ## 🧰 Skills
 
