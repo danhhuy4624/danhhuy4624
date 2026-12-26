@@ -15,8 +15,10 @@ USER = "danhhuy4624"
 ROW, PIPE, LINE = 60, 36, 20
 FPS, FRAME_FONT, FRAME_LINE = 12, 10, 11  # animation speed and text size
 THEMES = {
-    "dark": dict(bg="#161b22", key="#d8bed8", val="#a5d6ff", sep="#616e7f", text="#c9d1d9", art="#debfff"),
-    "light": dict(bg="#f6f8fa", key="#7a4a7a", val="#0a3069", sep="#c2cfde", text="#24292f", art="#8250df"),
+    "dark": dict(bg="#161b22", key="#d8bed8", val="#a5d6ff", sep="#616e7f", text="#c9d1d9", art="#debfff",
+                 scan=0.28, flicker=0.10, ghost=0.55, glow=0.55),
+    "light": dict(bg="#f6f8fa", key="#7a4a7a", val="#0a3069", sep="#c2cfde", text="#24292f", art="#8250df",
+                  scan=0.07, flicker=0.02, ghost=0.30, glow=0),
 }
 
 
@@ -82,6 +84,42 @@ def fill(node, stats):
     return node
 
 
+# CRT effect, using the jitter and flicker values from the 33salami site's style.css
+JITTER = [0.4, 2.8, 0, 0.4, 3.5, 1.6, 0.7, 3.9, 3.9, 2.2, 0.1, 2.4, 2.2, 2.9, 0.5, 1.9, 0.1, 0.1, 3.4, 2.2]
+FLICKER = [.28, .35, .24, .91, .18, .84, .66, .68, .27, .85, .96, .09, .20, .72, .53, .37, .71, .70, .70, .36]
+
+
+def keyframes(name, values, rule):
+    steps = " ".join(f"{i * 100 / len(values):g}% {{ {rule % v} }}" for i, v in enumerate(values))
+    return f"@keyframes {name} {{ {steps} }}"
+
+
+def crt(c, height):
+    """Returns the CSS, the layers behind the text and the layers on top of it."""
+    css = f"""
+.red, .blue {{ animation: 1.6s step-end infinite; }}
+.red {{ --ink: rgba(255,0,80,{c['ghost']}); transform: translateX(-1px); animation-name: red; }}
+.blue {{ --ink: rgba(0,60,255,{c['ghost']}); transform: translateX(1px); animation-name: blue; }}
+.flicker {{ opacity: 0; animation: flicker 1.6s step-end infinite; }}
+{keyframes("red", JITTER, "transform: translateX(-%gpx);")}
+{keyframes("blue", JITTER, "transform: translateX(%gpx);")}
+{keyframes("flicker", FLICKER, "opacity: %g;")}
+@media (prefers-reduced-motion: reduce) {{ .red, .blue, .flicker {{ animation: none; }} }}"""
+    box = f'width="985" height="{height}" rx="15"'
+    glow = f'<use href="#screen" filter="url(#glow)" opacity="{c["glow"]}"/>\n' if c["glow"] else ""
+    behind = f"""<defs>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect y="2" width="4" height="2" fill="#000" fill-opacity="{c['scan']}"/></pattern>
+<filter id="glow"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+{glow}<use class="red" href="#screen"/>
+<use class="blue" href="#screen"/>
+"""
+    front = f"""<rect {box} fill="url(#scan)"/>
+<rect class="flicker" {box} fill="#121010" fill-opacity="{c['flicker']}"/>
+"""
+    return css, behind, front
+
+
 def animation(frames, top):
     """Stacks every frame in the same place and shows one at a time with CSS."""
     if not frames:
@@ -113,24 +151,29 @@ def render(config, art, frames, c):
     frames_height = max(map(len, frames)) * FRAME_LINE + 25 if frames else 0
     top = (height - frames_height - (len(art) - 1) * 15) / 2 + 4
     css, movie = animation(frames, top)
+    crt_css, behind, front = crt(c, height)
     art_top = top + frames_height
     info = "\n".join(f'<text x="390" y="{30 + i * LINE}">{l}</text>' for i, l in enumerate(lines))
     logo = "\n".join(f'<text x="18" y="{art_top + i * 15:g}">{escape(l)}</text>' for i, l in enumerate(art))
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="985" height="{height}" viewBox="0 0 985 {height}" font-family="Consolas,Menlo,Monaco,'DejaVu Sans Mono',monospace" font-size="16">
 <style>
 text, tspan {{ white-space: pre; }}
-.key {{ fill: {c['key']}; font-weight: bold; }}
-.val {{ fill: {c['val']}; }}
-.sep {{ fill: {c['sep']}; }}{css}
+.key {{ fill: var(--ink, {c['key']}); font-weight: bold; }}
+.val {{ fill: var(--ink, {c['val']}); }}
+.sep {{ fill: var(--ink, {c['sep']}); }}
+.art {{ fill: var(--ink, {c['art']}); }}
+.info {{ fill: var(--ink, {c['text']}); }}{css}{crt_css}
 </style>
 <rect width="985" height="{height}" fill="{c['bg']}" rx="15"/>
-<g font-size="12" font-weight="bold" fill="{c['art']}" xml:space="preserve">
+{behind}<g id="screen">
+<g class="art" font-size="12" font-weight="bold" xml:space="preserve">
 {movie}{logo}
 </g>
-<g font-size="14.5" fill="{c['text']}" xml:space="preserve">
+<g class="info" font-size="14.5" xml:space="preserve">
 {info}
 </g>
-</svg>
+</g>
+{front}</svg>
 """
 
 

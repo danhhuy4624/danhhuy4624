@@ -1,15 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="985" height="495" viewBox="0 0 985 495" font-family="Consolas,Menlo,Monaco,'DejaVu Sans Mono',monospace" font-size="16">
 <style>
 text, tspan { white-space: pre; }
-.key { fill: #7a4a7a; font-weight: bold; }
-.val { fill: #0a3069; }
-.sep { fill: #c2cfde; }
+.key { fill: var(--ink, #7a4a7a); font-weight: bold; }
+.val { fill: var(--ink, #0a3069); }
+.sep { fill: var(--ink, #c2cfde); }
+.art { fill: var(--ink, #8250df); }
+.info { fill: var(--ink, #24292f); }
 .f { visibility: hidden; animation: play 2.000s step-end infinite; }
 @keyframes play { 0% { visibility: visible; } 4.1667% { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .f { animation: none; } .f:first-child { visibility: visible; } }
+.red, .blue { animation: 1.6s step-end infinite; }
+.red { --ink: rgba(255,0,80,0.3); transform: translateX(-1px); animation-name: red; }
+.blue { --ink: rgba(0,60,255,0.3); transform: translateX(1px); animation-name: blue; }
+.flicker { opacity: 0; animation: flicker 1.6s step-end infinite; }
+@keyframes red { 0% { transform: translateX(-0.4px); } 5% { transform: translateX(-2.8px); } 10% { transform: translateX(-0px); } 15% { transform: translateX(-0.4px); } 20% { transform: translateX(-3.5px); } 25% { transform: translateX(-1.6px); } 30% { transform: translateX(-0.7px); } 35% { transform: translateX(-3.9px); } 40% { transform: translateX(-3.9px); } 45% { transform: translateX(-2.2px); } 50% { transform: translateX(-0.1px); } 55% { transform: translateX(-2.4px); } 60% { transform: translateX(-2.2px); } 65% { transform: translateX(-2.9px); } 70% { transform: translateX(-0.5px); } 75% { transform: translateX(-1.9px); } 80% { transform: translateX(-0.1px); } 85% { transform: translateX(-0.1px); } 90% { transform: translateX(-3.4px); } 95% { transform: translateX(-2.2px); } }
+@keyframes blue { 0% { transform: translateX(0.4px); } 5% { transform: translateX(2.8px); } 10% { transform: translateX(0px); } 15% { transform: translateX(0.4px); } 20% { transform: translateX(3.5px); } 25% { transform: translateX(1.6px); } 30% { transform: translateX(0.7px); } 35% { transform: translateX(3.9px); } 40% { transform: translateX(3.9px); } 45% { transform: translateX(2.2px); } 50% { transform: translateX(0.1px); } 55% { transform: translateX(2.4px); } 60% { transform: translateX(2.2px); } 65% { transform: translateX(2.9px); } 70% { transform: translateX(0.5px); } 75% { transform: translateX(1.9px); } 80% { transform: translateX(0.1px); } 85% { transform: translateX(0.1px); } 90% { transform: translateX(3.4px); } 95% { transform: translateX(2.2px); } }
+@keyframes flicker { 0% { opacity: 0.28; } 5% { opacity: 0.35; } 10% { opacity: 0.24; } 15% { opacity: 0.91; } 20% { opacity: 0.18; } 25% { opacity: 0.84; } 30% { opacity: 0.66; } 35% { opacity: 0.68; } 40% { opacity: 0.27; } 45% { opacity: 0.85; } 50% { opacity: 0.96; } 55% { opacity: 0.09; } 60% { opacity: 0.2; } 65% { opacity: 0.72; } 70% { opacity: 0.53; } 75% { opacity: 0.37; } 80% { opacity: 0.71; } 85% { opacity: 0.7; } 90% { opacity: 0.7; } 95% { opacity: 0.36; } }
+@media (prefers-reduced-motion: reduce) { .red, .blue, .flicker { animation: none; } }
 </style>
 <rect width="985" height="495" fill="#f6f8fa" rx="15"/>
-<g font-size="12" font-weight="bold" fill="#8250df" xml:space="preserve">
+<defs>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect y="2" width="4" height="2" fill="#000" fill-opacity="0.07"/></pattern>
+<filter id="glow"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<use class="red" href="#screen"/>
+<use class="blue" href="#screen"/>
+<g id="screen">
+<g class="art" font-size="12" font-weight="bold" xml:space="preserve">
 <g font-size="10">
 <g class="f" style="animation-delay:-2.000s"><text x="62.75" y="75">                ###::  :### ##</text><text x="62.75" y="86">            #::#: :##:#:      #: #</text><text x="62.75" y="97">         ::#:##:#:      :#       #:::</text><text x="62.75" y="108">      #####:    :#        :#   :###::  #</text><text x="62.75" y="119">     :   ::      #:       :##:       #:</text><text x="62.75" y="130">   #:    #:       #::##:     ::       :#  #</text><text x="62.75" y="141">  # :    #     :##:#          ::        #  #</text><text x="62.75" y="152"> # #     ###:      ::          ::        #:##</text><text x="62.75" y="163">  ::###: #:         #:          ::   :###:::</text><text x="62.75" y="174">###:     ::          #          :##::     #  #</text><text x="62.75" y="185"># #       #           #   ::#::   #       :: #</text><text x="62.75" y="196">  #       ::         :##:         ::       #</text><text x="62.75" y="207"># ::       #   ::#::   #           #       # #</text><text x="62.75" y="218">#  #     ::##:          #          ::     :###</text><text x="62.75" y="229">  :::###:   ::          :#         :# :###::</text><text x="62.75" y="240"> ##:#        ::          ::      :###     # #</text><text x="62.75" y="251">  #  #        ::          #:##:     #    : #</text><text x="62.75" y="262">   #  #:       ::     :##::#       :#    :#</text><text x="62.75" y="273">       :#       :##:       :#      ::   :</text><text x="62.75" y="284">      #  ::###:   #:        #:    :#####</text><text x="62.75" y="295">         :::#       #:      :#:##:#::</text><text x="62.75" y="306">            # :#      :#:##: :#::#</text><text x="62.75" y="317">                ## ###:  ::###</text></g>
 <g class="f" style="animation-delay:-1.917s"><text x="62.75" y="75">                ###::  :###:##</text><text x="62.75" y="86">            #::## :##:##:     :# #</text><text x="62.75" y="97">         : #:##:#:      :#:      ::::</text><text x="62.75" y="108">      #####:    :#:       :#:  :###:#  #</text><text x="62.75" y="119">      :  :#      :#       :##:       ::</text><text x="62.75" y="130">   #::   ::       :::##:      #        #  #</text><text x="62.75" y="141">  # :    ::    :##:#:          #        #  #</text><text x="62.75" y="152"> # #     :##:       #           #        #:##</text><text x="62.75" y="163">  :####: :#          #           #   :###:#:</text><text x="62.75" y="174">##::      #          ::         :##::     #  #</text><text x="62.75" y="185"># ::      ::          #:  ::#::   ::       # #</text><text x="62.75" y="196">  ::       #         :##:          #       #</text><text x="62.75" y="207">#  #       ::  ::#::    #          ::      # #</text><text x="62.75" y="218">#  #     ::##:          ::          #     :###</text><text x="62.75" y="229">  ::####:    #           #          # :###::</text><text x="62.75" y="240"> ##:::        #           #      :###     # #</text><text x="62.75" y="251">  #  ::        #          ::##:     #:    :#</text><text x="62.75" y="262">   #  :#        #     :##: #:       #    :#</text><text x="62.75" y="273">        #       :##:        #      :#   :</text><text x="62.75" y="284">      #  :####:   :#        :#     ###:#</text><text x="62.75" y="295">         :: #:      :#:      #:##:#::</text><text x="62.75" y="306">            # :#:     :#:##: :#: #</text><text x="62.75" y="317">                ## :##:   :###</text></g>
@@ -43,7 +60,7 @@ text, tspan { white-space: pre; }
 <text x="18" y="413">/_____/\__,_/_/ /_/_/ /_/  /_/ /_/\__,_/\__, /</text>
 <text x="18" y="428">                                       /____/</text>
 </g>
-<g font-size="14.5" fill="#24292f" xml:space="preserve">
+<g class="info" font-size="14.5" xml:space="preserve">
 <text x="390" y="30">danhhuy4624@github -—————————————————————————————————————-—-</text>
 <text x="390" y="50"><tspan class="sep">. </tspan><tspan class="key">Name</tspan>:<tspan class="sep"> ........................................... </tspan><tspan class="val">Danh Huy</tspan></text>
 <text x="390" y="70"><tspan class="sep">. </tspan><tspan class="key">Role</tspan>:<tspan class="sep"> .................. </tspan><tspan class="val">Network Engineering undergraduate</tspan></text>
@@ -68,4 +85,7 @@ text, tspan { white-space: pre; }
 <text x="390" y="450"><tspan class="sep">. </tspan><tspan class="key">Repos</tspan>:<tspan class="sep"> ....................... </tspan><tspan class="val">19</tspan> | <tspan class="key">Stars</tspan>:<tspan class="sep"> ............. </tspan><tspan class="val">0</tspan></text>
 <text x="390" y="470"><tspan class="sep">. </tspan><tspan class="key">Following</tspan>:<tspan class="sep"> ................... </tspan><tspan class="val">13</tspan> | <tspan class="key">Followers</tspan>:<tspan class="sep"> ......... </tspan><tspan class="val">2</tspan></text>
 </g>
+</g>
+<rect width="985" height="495" rx="15" fill="url(#scan)"/>
+<rect class="flicker" width="985" height="495" rx="15" fill="#121010" fill-opacity="0.02"/>
 </svg>
