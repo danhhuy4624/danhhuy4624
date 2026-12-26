@@ -1,10 +1,8 @@
 <p align="center">
-  <a href="https://github.com/jeantimex/neofetch-profile">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://neofetch-profile.vercel.app/api?username=danhhuy4624&theme=github-dark&config=https%3A%2F%2Fraw.githubusercontent.com%2Fdanhhuy4624%2Fdanhhuy4624%2Fmain%2Fneofetch.json">
-      <img alt="Neofetch card: Danh Huy, Network Engineering undergraduate at International University (VNU-HCM)" src="https://neofetch-profile.vercel.app/api?username=danhhuy4624&theme=github-light&config=https%3A%2F%2Fraw.githubusercontent.com%2Fdanhhuy4624%2Fdanhhuy4624%2Fmain%2Fneofetch.json">
-    </picture>
-  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="card-dark.svg">
+    <img alt="Neofetch card: Danh Huy, Network Engineering undergraduate at International University (VNU-HCM)" src="card-light.svg">
+  </picture>
 </p>
 
 # Hi, I'm Danh Huy 👋

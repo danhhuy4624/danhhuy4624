@@ -1,6 +1,4 @@
 {
-  "image": "https://raw.githubusercontent.com/danhhuy4624/danhhuy4624/main/logo.svg",
-  "coloredImage": true,
   "sections": [
     {
       "title": "{{username}}@github",
