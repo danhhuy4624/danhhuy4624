@@ -1,4 +1,9 @@
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=2400&pause=800&color=DEBFFF&vCenter=true&width=600&lines=%24+whoami;Danh+Huy+%2F%2F+Network+Engineering;CCNA+%C2%B7+Cisco+%C2%B7+Juniper+%C2%B7+NetOps;learning+AI+%2F+LLM+%2F+ML_" alt="Danh Huy, Network Engineering" />
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="card-dark.svg">
+    <img alt="Neofetch card: Danh Huy, Network Engineering undergraduate at International University (VNU-HCM)" src="card-light.svg">
+  </picture>
+</p>
 
 # Hi, I'm Danh Huy 👋
 
